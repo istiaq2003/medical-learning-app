@@ -1,1 +1,165 @@
 in
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071827">
+<title>MedLearn Pro</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071827;color:#eef5ff;font-family:Arial,sans-serif}
+header{padding:22px 18px;background:#102b40;border-bottom:1px solid #24465c}
+header h2{margin:0;color:#42d6bd}
+header p{color:#a9bfd0;font-size:13px}
+main{padding:18px;max-width:750px;margin:auto}
+h3{margin-top:25px}
+.hero{background:linear-gradient(135deg,#124d59,#17345b);padding:22px;border-radius:16px}
+.hero h2{margin-top:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#102b40;border:1px solid #24465c;padding:17px;border-radius:13px;cursor:pointer}
+.card:active{background:#19445a}
+.card h3{margin:8px 0;font-size:16px}
+.card p{font-size:12px;color:#abc1d2}
+.icon{font-size:27px}
+button{background:#28bda7;color:#071827;border:0;padding:12px 17px;border-radius:9px;font-weight:bold;cursor:pointer}
+button.secondary{background:#24465c;color:white}
+.section{display:none}
+.section.active{display:block}
+.item{padding:15px;background:#102b40;border-radius:12px;margin:12px 0}
+.item button{margin:5px 4px 0 0}
+nav{position:fixed;bottom:0;left:0;right:0;background:#102b40;display:flex;justify-content:space-around;padding:12px 2px;border-top:1px solid #24465c}
+nav button{background:transparent;color:#b7cbd8;padding:8px;font-size:12px}
+nav button.active{color:#42d6bd}
+main{padding-bottom:90px}
+.small{color:#9bb5c7;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<h2>MedLearn Pro 🩺</h2>
+<p>Your Medical Learning Companion</p>
+</header>
+
+<main>
+
+<div id="home" class="section active">
+<div class="hero">
+<h2>Welcome, Medical Student!</h2>
+<p>Learn Medicine. Practice Clinical Skills. Prepare for Exams.</p>
+<button onclick="show('subjects')">Start Learning</button>
+</div>
+
+<h3>Learning Dashboard</h3>
+<div class="grid">
+<div class="card" onclick="show('subjects')"><div class="icon">📚</div><h3>Medical Subjects</h3><p>Medicine, Surgery, Gynae & more</p></div>
+<div class="card" onclick="show('ecg')"><div class="icon">❤️</div><h3>ECG Practice</h3><p>ECG interpretation training</p></div>
+<div class="card" onclick="show('cases')"><div class="icon">🩺</div><h3>Clinical Cases</h3><p>Scenario-based learning</p></div>
+<div class="card" onclick="show('mcq')"><div class="icon">📝</div><h3>MCQ Practice</h3><p>Test your knowledge</p></div>
+<div class="card" onclick="show('exams')"><div class="icon">🎓</div><h3>Exam Preparation</h3><p>MRCP, USMLE, AMC</p></div>
+<div class="card" onclick="show('notes')"><div class="icon">📖</div><h3>My Notes</h3><p>Personal study notes</p></div>
+</div>
+</div>
+
+<div id="subjects" class="section">
+<h2>Medical Subjects</h2>
+<div class="item">🩺 <b>Medicine</b><p class="small">Davidson, Harrison, Kumar & Clark, PassMedicine</p></div>
+<div class="item">🔪 <b>Surgery</b><p class="small">Bailey & Love</p></div>
+<div class="item">👶 <b>Paediatrics</b><p class="small">Clinical paediatrics and neonatology</p></div>
+<div class="item">🤰 <b>Obstetrics & Gynaecology</b><p class="small">D.C. Dutta</p></div>
+<div class="item">🦴 <b>Orthopaedics</b><p class="small">Apley's and clinical orthopaedics</p></div>
+<div class="item">👁️ <b>Ophthalmology</b></div>
+<div class="item">👂 <b>ENT</b></div>
+<div class="item">🧴 <b>Dermatology</b></div>
+</div>
+
+<div id="ecg" class="section">
+<h2>❤️ ECG Practice</h2>
+<div class="item">
+<h3>ECG Learning Module</h3>
+<p class="small">Learn systematic ECG interpretation.</p>
+<ul>
+<li>Rate and Rhythm</li>
+<li>Axis deviation</li>
+<li>P wave and PR interval</li>
+<li>QRS complex</li>
+<li>ST segment and T wave</li>
+<li>Myocardial infarction</li>
+<li>Heart blocks and arrhythmias</li>
+</ul>
+<p>ECG cases and image-based interpretation will be added in the next development stage.</p>
+</div>
+</div>
+
+<div id="cases" class="section">
+<h2>Clinical Case Simulator</h2>
+<div class="item">
+<b>Case 01: Chest Pain</b>
+<p>A 55-year-old man presents with severe central chest pain radiating to his left arm.</p>
+<button onclick="document.getElementById('caseanswer').style.display='block'">Reveal Discussion</button>
+<div id="caseanswer" style="display:none">
+<p><b>Consider:</b> Acute Coronary Syndrome (ACS).</p>
+<p>Next steps: ABC assessment, ECG, cardiac troponin and urgent clinical evaluation.</p>
+</div>
+</div>
+</div>
+
+<div id="mcq" class="section">
+<h2>MCQ Practice</h2>
+<div class="item">
+<p><b>Which ECG change is classically associated with acute myocardial infarction?</b></p>
+<button class="secondary" onclick="check(this,false)">A. Short PR interval</button>
+<button class="secondary" onclick="check(this,true)">B. ST elevation</button>
+<button class="secondary" onclick="check(this,false)">C. U waves</button>
+<button class="secondary" onclick="check(this,false)">D. Long QT interval</button>
+<p id="result" class="small"></p>
+</div>
+</div>
+
+<div id="exams" class="section">
+<h2>International Exam Preparation</h2>
+<div class="item">🇬🇧 <b>MRCP</b><p class="small">Part 1, Part 2 and PACES preparation</p></div>
+<div class="item">🇺🇸 <b>USMLE</b><p class="small">Step 1, Step 2 CK and clinical questions</p></div>
+<div class="item">🇦🇺 <b>AMC</b><p class="small">AMC MCQ and clinical preparation</p></div>
+</div>
+
+<div id="notes" class="section">
+<h2>My Study Notes</h2>
+<textarea id="note" placeholder="Write your medical notes here..." style="width:100%;height:180px;padding:12px;border-radius:10px;background:#102b40;color:white;border:1px solid #34536a"></textarea>
+<br><br>
+<button onclick="saveNote()">Save Note</button>
+<p id="saved" class="small"></p>
+</div>
+
+</main>
+
+<nav>
+<button class="active" onclick="show('home',this)">🏠<br>Home</button>
+<button onclick="show('subjects',this)">📚<br>Subjects</button>
+<button onclick="show('ecg',this)">❤️<br>ECG</button>
+<button onclick="show('cases',this)">🩺<br>Cases</button>
+<button onclick="show('mcq',this)">📝<br>MCQ</button>
+</nav>
+
+<script>
+function show(id,btn){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(btn) btn.classList.add('active');
+window.scrollTo(0,0);
+}
+function check(btn,correct){
+let result=document.getElementById('result');
+result.innerText=correct?'Correct! Well done.':'Incorrect. Try again.';
+}
+function saveNote(){
+localStorage.setItem('medicalNote',document.getElementById('note').value);
+document.getElementById('saved').innerText='Note saved on this device!';
+}
+document.getElementById('note').value=localStorage.getItem('medicalNote')||'';
+</script>
+</body>
+</html>
