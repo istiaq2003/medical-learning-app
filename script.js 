@@ -1,0 +1,57 @@
+
+// Medical Study Hub - JavaScript
+
+// MCQ Answer Checking
+function checkAnswer(button, isCorrect) {
+    const parent = button.parentElement;
+
+    const buttons = parent.querySelectorAll("button");
+
+    buttons.forEach(btn => {
+        btn.disabled = true;
+    });
+
+    if (isCorrect) {
+        button.style.background = "#198754";
+        button.innerHTML += " ✓ Correct!";
+        updateScore();
+    } else {
+        button.style.background = "#dc3545";
+        button.innerHTML += " ✗ Incorrect";
+    }
+}
+
+// Score Calculation
+let score = 0;
+
+function updateScore() {
+    score++;
+    const scoreDisplay = document.getElementById("score");
+
+    if (scoreDisplay) {
+        scoreDisplay.textContent = score;
+    }
+}
+
+// Reset MCQ
+function resetQuiz() {
+    score = 0;
+
+    const scoreDisplay = document.getElementById("score");
+    if (scoreDisplay) {
+        scoreDisplay.textContent = score;
+    }
+
+    document.querySelectorAll(".item button").forEach(btn => {
+        btn.disabled = false;
+        btn.style.background = "";
+    });
+}
+
+// Mobile Menu / Navigation
+function showMessage(message) {
+    alert(message);
+}
+
+// Welcome Message
+console.log("Medical Study Hub loaded successfully!");
