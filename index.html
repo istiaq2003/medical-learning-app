@@ -1,5 +1,3 @@
-in
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,157 +8,139 @@ in
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#071827;color:#eef5ff;font-family:Arial,sans-serif}
-header{padding:22px 18px;background:#102b40;border-bottom:1px solid #24465c}
+header{padding:20px 18px;background:#102b40;border-bottom:1px solid #24465c}
 header h2{margin:0;color:#42d6bd}
-header p{color:#a9bfd0;font-size:13px}
-main{padding:18px;max-width:750px;margin:auto}
+header p,.small{color:#a9bfd0;font-size:13px}
+main{padding:18px;max-width:750px;margin:auto;padding-bottom:95px}
 h3{margin-top:25px}
 .hero{background:linear-gradient(135deg,#124d59,#17345b);padding:22px;border-radius:16px}
 .hero h2{margin-top:0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:#102b40;border:1px solid #24465c;padding:17px;border-radius:13px;cursor:pointer}
-.card:active{background:#19445a}
+.card,.item{background:#102b40;border:1px solid #24465c;padding:16px;border-radius:13px;margin:12px 0}
+.card{cursor:pointer}
 .card h3{margin:8px 0;font-size:16px}
 .card p{font-size:12px;color:#abc1d2}
 .icon{font-size:27px}
-button{background:#28bda7;color:#071827;border:0;padding:12px 17px;border-radius:9px;font-weight:bold;cursor:pointer}
+button{background:#28bda7;color:#071827;border:0;padding:12px 16px;border-radius:9px;font-weight:bold;cursor:pointer;margin:4px 3px 4px 0}
 button.secondary{background:#24465c;color:white}
+button:disabled{opacity:.55;cursor:not-allowed}
 .section{display:none}
 .section.active{display:block}
-.item{padding:15px;background:#102b40;border-radius:12px;margin:12px 0}
-.item button{margin:5px 4px 0 0}
-nav{position:fixed;bottom:0;left:0;right:0;background:#102b40;display:flex;justify-content:space-around;padding:12px 2px;border-top:1px solid #24465c}
-nav button{background:transparent;color:#b7cbd8;padding:8px;font-size:12px}
+.option{display:block;width:100%;text-align:left;margin:8px 0;background:#24465c;color:white}
+.option.correct{background:#176b50}
+.option.wrong{background:#8a3440}
+.feedback{font-weight:bold;min-height:22px;margin-top:10px}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#102b40;border:1px solid #24465c;border-radius:12px;padding:12px;text-align:center}
+.stat strong{display:block;color:#42d6bd;font-size:22px}
+progress{width:100%;height:12px;accent-color:#28bda7}
+textarea{width:100%;min-height:150px;padding:12px;border-radius:10px;background:#102b40;color:white;border:1px solid #34536a}
+nav{position:fixed;bottom:0;left:0;right:0;background:#102b40;display:flex;justify-content:space-around;padding:9px 2px;border-top:1px solid #24465c;z-index:5}
+nav button{background:transparent;color:#b7cbd8;padding:7px;font-size:11px;margin:0}
 nav button.active{color:#42d6bd}
-main{padding-bottom:90px}
-.small{color:#9bb5c7;font-size:13px}
+.answer{display:none;border-left:3px solid #42d6bd;padding:10px;margin-top:10px;background:#0b2232;border-radius:7px}
+@media(max-width:380px){.grid{grid-template-columns:1fr}nav button{font-size:10px;padding:6px 3px}}
 </style>
 </head>
 <body>
-
-<header>
-<h2>MedLearn Pro 🩺</h2>
-<p>Your Medical Learning Companion</p>
-</header>
-
+<header><h2>MedLearn Pro 🩺</h2><p>Your Medical Learning Companion</p></header>
 <main>
-
 <div id="home" class="section active">
-<div class="hero">
-<h2>Welcome, Medical Student!</h2>
-<p>Learn Medicine. Practice Clinical Skills. Prepare for Exams.</p>
-<button onclick="show('subjects')">Start Learning</button>
+ <div class="hero"><h2>Welcome, Medical Student!</h2><p>Learn Medicine. Practice Clinical Skills. Prepare for Exams.</p><button onclick="show('subjects')">Start Learning</button></div>
+ <h3>Learning Dashboard</h3>
+ <div class="grid">
+  <div class="card" onclick="show('subjects')"><div class="icon">📚</div><h3>Medical Subjects</h3><p>Medicine, Surgery, Gynae & more</p></div>
+  <div class="card" onclick="show('ecg')"><div class="icon">❤️</div><h3>ECG Practice</h3><p>ECG interpretation training</p></div>
+  <div class="card" onclick="show('cases')"><div class="icon">🩺</div><h3>Clinical Cases</h3><p>Scenario-based learning</p></div>
+  <div class="card" onclick="show('mcq')"><div class="icon">📝</div><h3>MCQ Practice</h3><p>Instant feedback and score</p></div>
+  <div class="card" onclick="show('viva')"><div class="icon">🎤</div><h3>MBBS Viva</h3><p>Question and answer practice</p></div>
+  <div class="card" onclick="show('progress')"><div class="icon">📊</div><h3>My Progress</h3><p>Track your learning</p></div>
+  <div class="card" onclick="show('exams')"><div class="icon">🎓</div><h3>Exam Preparation</h3><p>MRCP, USMLE, AMC</p></div>
+  <div class="card" onclick="show('notes')"><div class="icon">📖</div><h3>My Notes</h3><p>Personal study notes</p></div>
+ </div>
 </div>
 
-<h3>Learning Dashboard</h3>
-<div class="grid">
-<div class="card" onclick="show('subjects')"><div class="icon">📚</div><h3>Medical Subjects</h3><p>Medicine, Surgery, Gynae & more</p></div>
-<div class="card" onclick="show('ecg')"><div class="icon">❤️</div><h3>ECG Practice</h3><p>ECG interpretation training</p></div>
-<div class="card" onclick="show('cases')"><div class="icon">🩺</div><h3>Clinical Cases</h3><p>Scenario-based learning</p></div>
-<div class="card" onclick="show('mcq')"><div class="icon">📝</div><h3>MCQ Practice</h3><p>Test your knowledge</p></div>
-<div class="card" onclick="show('exams')"><div class="icon">🎓</div><h3>Exam Preparation</h3><p>MRCP, USMLE, AMC</p></div>
-<div class="card" onclick="show('notes')"><div class="icon">📖</div><h3>My Notes</h3><p>Personal study notes</p></div>
-</div>
+<div id="subjects" class="section"><h2>Medical Subjects</h2>
+ <div class="item">🩺 <b>Medicine</b><p class="small">Davidson, Harrison, Kumar & Clark</p></div>
+ <div class="item">🔪 <b>Surgery</b><p class="small">Bailey & Love</p></div>
+ <div class="item">👶 <b>Paediatrics</b><p class="small">Clinical paediatrics and neonatology</p></div>
+ <div class="item">🤰 <b>Obstetrics & Gynaecology</b><p class="small">D.C. Dutta</p></div>
+ <div class="item">🦴 <b>Orthopaedics</b><p class="small">Apley's and clinical orthopaedics</p></div>
+ <div class="item">👁️ <b>Ophthalmology</b></div><div class="item">👂 <b>ENT</b></div><div class="item">🧴 <b>Dermatology</b></div>
 </div>
 
-<div id="subjects" class="section">
-<h2>Medical Subjects</h2>
-<div class="item">🩺 <b>Medicine</b><p class="small">Davidson, Harrison, Kumar & Clark, PassMedicine</p></div>
-<div class="item">🔪 <b>Surgery</b><p class="small">Bailey & Love</p></div>
-<div class="item">👶 <b>Paediatrics</b><p class="small">Clinical paediatrics and neonatology</p></div>
-<div class="item">🤰 <b>Obstetrics & Gynaecology</b><p class="small">D.C. Dutta</p></div>
-<div class="item">🦴 <b>Orthopaedics</b><p class="small">Apley's and clinical orthopaedics</p></div>
-<div class="item">👁️ <b>Ophthalmology</b></div>
-<div class="item">👂 <b>ENT</b></div>
-<div class="item">🧴 <b>Dermatology</b></div>
+<div id="ecg" class="section"><h2>❤️ ECG Practice</h2><div class="item"><h3>ECG Learning Module</h3><p class="small">Learn systematic ECG interpretation.</p>
+<ul><li>Rate and Rhythm</li><li>Axis deviation</li><li>P wave and PR interval</li><li>QRS complex</li><li>ST segment and T wave</li><li>Myocardial infarction</li><li>Heart blocks and arrhythmias</li></ul>
+<p>Image-based ECG cases can be added in a future update.</p></div></div>
+
+<div id="cases" class="section"><h2>Clinical Case Simulator</h2><div class="item">
+<b>Case 01: Chest Pain</b><p>A 55-year-old man presents with severe central chest pain radiating to his left arm.</p>
+<button onclick="toggleAnswer('caseanswer')">Reveal Discussion</button>
+<div id="caseanswer" class="answer"><p><b>Consider:</b> Acute Coronary Syndrome (ACS).</p><p>Next steps: ABC assessment, 12-lead ECG, cardiac troponin and urgent clinical evaluation.</p></div>
+</div></div>
+
+<div id="mcq" class="section"><h2>📝 MCQ Practice</h2>
+ <div class="statgrid"><div class="stat"><strong id="mcqDone">0</strong><span class="small">Attempted</span></div><div class="stat"><strong id="mcqCorrect">0</strong><span class="small">Correct</span></div><div class="stat"><strong id="mcqPercent">0%</strong><span class="small">Accuracy</span></div></div>
+ <div class="item"><p id="questionCount" class="small"></p><h3 id="question"></h3><div id="options"></div><p id="mcqFeedback" class="feedback"></p><button id="nextQuestion" onclick="nextMCQ()" disabled>Next Question →</button></div>
 </div>
 
-<div id="ecg" class="section">
-<h2>❤️ ECG Practice</h2>
-<div class="item">
-<h3>ECG Learning Module</h3>
-<p class="small">Learn systematic ECG interpretation.</p>
-<ul>
-<li>Rate and Rhythm</li>
-<li>Axis deviation</li>
-<li>P wave and PR interval</li>
-<li>QRS complex</li>
-<li>ST segment and T wave</li>
-<li>Myocardial infarction</li>
-<li>Heart blocks and arrhythmias</li>
-</ul>
-<p>ECG cases and image-based interpretation will be added in the next development stage.</p>
-</div>
+<div id="viva" class="section"><h2>🎤 MBBS Viva Practice</h2><p class="small">Try to answer aloud first, then reveal the model answer.</p>
+ <div class="item"><p id="vivaCount" class="small"></p><h3 id="vivaQuestion"></h3><button onclick="toggleAnswer('vivaAnswer')">Reveal Answer</button><div id="vivaAnswer" class="answer"></div><br><button class="secondary" onclick="nextViva()">Next Question →</button></div>
 </div>
 
-<div id="cases" class="section">
-<h2>Clinical Case Simulator</h2>
-<div class="item">
-<b>Case 01: Chest Pain</b>
-<p>A 55-year-old man presents with severe central chest pain radiating to his left arm.</p>
-<button onclick="document.getElementById('caseanswer').style.display='block'">Reveal Discussion</button>
-<div id="caseanswer" style="display:none">
-<p><b>Consider:</b> Acute Coronary Syndrome (ACS).</p>
-<p>Next steps: ABC assessment, ECG, cardiac troponin and urgent clinical evaluation.</p>
-</div>
-</div>
+<div id="progress" class="section"><h2>📊 My Learning Progress</h2><div class="statgrid">
+ <div class="stat"><strong id="progressAttempted">0</strong><span class="small">MCQ Attempted</span></div>
+ <div class="stat"><strong id="progressCorrect">0</strong><span class="small">Correct</span></div>
+ <div class="stat"><strong id="progressAccuracy">0%</strong><span class="small">Accuracy</span></div>
+ </div><div class="item"><b>MCQ completion accuracy</b><progress id="accuracyBar" value="0" max="100"></progress><p class="small">Your progress is saved on this device/browser.</p><button class="secondary" onclick="resetProgress()">Reset Progress</button></div>
 </div>
 
-<div id="mcq" class="section">
-<h2>MCQ Practice</h2>
-<div class="item">
-<p><b>Which ECG change is classically associated with acute myocardial infarction?</b></p>
-<button class="secondary" onclick="check(this,false)">A. Short PR interval</button>
-<button class="secondary" onclick="check(this,true)">B. ST elevation</button>
-<button class="secondary" onclick="check(this,false)">C. U waves</button>
-<button class="secondary" onclick="check(this,false)">D. Long QT interval</button>
-<p id="result" class="small"></p>
-</div>
+<div id="exams" class="section"><h2>International Exam Preparation</h2>
+ <div class="item">🇬🇧 <b>MRCP</b><p class="small">Part 1, Part 2 and PACES preparation</p></div>
+ <div class="item">🇺🇸 <b>USMLE</b><p class="small">Step 1, Step 2 CK and clinical questions</p></div>
+ <div class="item">🇦🇺 <b>AMC</b><p class="small">AMC MCQ and clinical preparation</p></div>
 </div>
 
-<div id="exams" class="section">
-<h2>International Exam Preparation</h2>
-<div class="item">🇬🇧 <b>MRCP</b><p class="small">Part 1, Part 2 and PACES preparation</p></div>
-<div class="item">🇺🇸 <b>USMLE</b><p class="small">Step 1, Step 2 CK and clinical questions</p></div>
-<div class="item">🇦🇺 <b>AMC</b><p class="small">AMC MCQ and clinical preparation</p></div>
-</div>
-
-<div id="notes" class="section">
-<h2>My Study Notes</h2>
-<textarea id="note" placeholder="Write your medical notes here..." style="width:100%;height:180px;padding:12px;border-radius:10px;background:#102b40;color:white;border:1px solid #34536a"></textarea>
-<br><br>
-<button onclick="saveNote()">Save Note</button>
-<p id="saved" class="small"></p>
-</div>
-
+<div id="notes" class="section"><h2>My Study Notes</h2><textarea id="note" placeholder="Write your medical notes here..."></textarea><br><br><button onclick="saveNote()">Save Note</button><p id="saved" class="small"></p></div>
 </main>
-
 <nav>
-<button class="active" onclick="show('home',this)">🏠<br>Home</button>
-<button onclick="show('subjects',this)">📚<br>Subjects</button>
-<button onclick="show('ecg',this)">❤️<br>ECG</button>
-<button onclick="show('cases',this)">🩺<br>Cases</button>
-<button onclick="show('mcq',this)">📝<br>MCQ</button>
+ <button class="active" onclick="show('home',this)">🏠<br>Home</button>
+ <button onclick="show('subjects',this)">📚<br>Subjects</button>
+ <button onclick="show('ecg',this)">❤️<br>ECG</button>
+ <button onclick="show('cases',this)">🩺<br>Cases</button>
+ <button onclick="show('mcq',this)">📝<br>MCQ</button>
+ <button onclick="show('viva',this)">🎤<br>Viva</button>
 </nav>
-
 <script>
-function show(id,btn){
-document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-if(btn) btn.classList.add('active');
-window.scrollTo(0,0);
-}
-function check(btn,correct){
-let result=document.getElementById('result');
-result.innerText=correct?'Correct! Well done.':'Incorrect. Try again.';
-}
-function saveNote(){
-localStorage.setItem('medicalNote',document.getElementById('note').value);
-document.getElementById('saved').innerText='Note saved on this device!';
-}
+const mcqs = [
+ {q:"Which ECG change is classically associated with acute myocardial infarction?",o:["Short PR interval","ST elevation","U waves","Long QT interval"],a:1,e:"ST elevation in contiguous leads may indicate acute STEMI. Interpret ECG with symptoms and clinical findings."},
+ {q:"Which organism is classically associated with rheumatic fever?",o:["Staphylococcus aureus","Group A beta-haemolytic Streptococcus","E. coli","Streptococcus pneumoniae"],a:1,e:"Acute rheumatic fever follows infection with Group A beta-haemolytic Streptococcus (Streptococcus pyogenes)."},
+ {q:"What is the most common site of peptic ulcer?",o:["Lesser curvature of stomach","First part of duodenum","Oesophagus","Ileum"],a:1,e:"Duodenal ulcers commonly occur in the first part of the duodenum."},
+ {q:"Which vitamin deficiency causes megaloblastic anaemia?",o:["Vitamin C","Vitamin D","Vitamin B12 or folate","Vitamin K"],a:2,e:"Vitamin B12 or folate deficiency impairs DNA synthesis and causes megaloblastic anaemia."},
+ {q:"Which investigation is essential initially in suspected acute appendicitis?",o:["Clinical assessment","Colonoscopy","Barium meal","ERCP"],a:0,e:"Diagnosis is primarily clinical, supported by appropriate laboratory tests and imaging when indicated."}
+];
+let qIndex=0, answered=false;
+let stats=JSON.parse(localStorage.getItem('medStats')||'{"attempted":0,"correct":0}');
+function show(id,btn){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');if(id==='progress')updateProgress();window.scrollTo(0,0)}
+function toggleAnswer(id){const el=document.getElementById(id);el.style.display=el.style.display==='block'?'none':'block'}
+function renderMCQ(){let q=mcqs[qIndex];answered=false;document.getElementById('questionCount').textContent=`Question ${qIndex+1} of ${mcqs.length}`;document.getElementById('question').textContent=q.q;document.getElementById('mcqFeedback').textContent='';document.getElementById('nextQuestion').disabled=true;document.getElementById('options').innerHTML='';q.o.forEach((op,i)=>{let b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+i)+'. '+op;b.onclick=()=>answerMCQ(i,b);document.getElementById('options').appendChild(b)});updateProgress()}
+function answerMCQ(choice,btn){if(answered)return;answered=true;stats.attempted++;let q=mcqs[qIndex];let buttons=document.querySelectorAll('#options button');buttons.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add('correct')});if(choice===q.a){stats.correct++;document.getElementById('mcqFeedback').textContent='Correct! '+q.e}else{btn.classList.add('wrong');document.getElementById('mcqFeedback').textContent='Not quite. Correct answer: '+String.fromCharCode(65+q.a)+'. '+q.o[q.a]+'. '+q.e}localStorage.setItem('medStats',JSON.stringify(stats));document.getElementById('nextQuestion').disabled=false;updateProgress()}
+function nextMCQ(){qIndex=(qIndex+1)%mcqs.length;renderMCQ()}
+function updateProgress(){let pct=stats.attempted?Math.round(stats.correct/stats.attempted*100):0;['mcqDone','progressAttempted'].forEach(id=>{let e=document.getElementById(id);if(e)e.textContent=stats.attempted});['mcqCorrect','progressCorrect'].forEach(id=>{let e=document.getElementById(id);if(e)e.textContent=stats.correct});['mcqPercent','progressAccuracy'].forEach(id=>{let e=document.getElementById(id);if(e)e.textContent=pct+'%'});let bar=document.getElementById('accuracyBar');if(bar)bar.value=pct}
+function resetProgress(){if(confirm('Reset all MCQ progress on this device?')){stats={attempted:0,correct:0};localStorage.setItem('medStats',JSON.stringify(stats));updateProgress()}}
+const vivas=[
+ {q:"Define myocardial infarction.",a:"Myocardial infarction is myocardial cell death due to prolonged ischaemia, usually caused by acute reduction or interruption of coronary blood flow."},
+ {q:"What are the major causes of clubbing?",a:"Common causes include bronchogenic carcinoma, bronchiectasis, lung abscess, interstitial lung disease, cyanotic congenital heart disease and infective endocarditis. Also consider gastrointestinal and hepatobiliary disease."},
+ {q:"What is the difference between an arterial ulcer and a venous ulcer?",a:"Arterial ulcers commonly occur over toes, foot margins or pressure points; they are often painful with a punched-out appearance and reduced pulses. Venous ulcers commonly occur in the gaiter area, especially near the medial malleolus, with oedema, pigmentation and venous signs."},
+ {q:"What is the most common site of uterine fibroid?",a:"Intramural (within the myometrium) is the most common type/location of uterine leiomyoma."},
+ {q:"Define shock.",a:"Shock is a state of acute circulatory failure resulting in inadequate tissue perfusion and cellular oxygen delivery."}
+];
+let vIndex=0;
+function renderViva(){let v=vivas[vIndex];document.getElementById('vivaCount').textContent=`Viva question ${vIndex+1} of ${vivas.length}`;document.getElementById('vivaQuestion').textContent=v.q;document.getElementById('vivaAnswer').textContent=v.a;document.getElementById('vivaAnswer').style.display='none'}
+function nextViva(){vIndex=(vIndex+1)%vivas.length;renderViva()}
+function saveNote(){localStorage.setItem('medicalNote',document.getElementById('note').value);document.getElementById('saved').textContent='Note saved on this device!'}
 document.getElementById('note').value=localStorage.getItem('medicalNote')||'';
+renderMCQ();renderViva();updateProgress();
 </script>
 </body>
 </html>
-
