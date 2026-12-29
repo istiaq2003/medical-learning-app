@@ -115,3 +115,22 @@ footer {
         padding: 15px 10px;
     }
 }
+/* Medical Books PDF Button */
+
+.item a {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 10px 16px;
+    background: linear-gradient(135deg, #087f8c, #12b8a6);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.item a:hover {
+    background: #075b68;
+    transform: translateY(-2px);
+}
